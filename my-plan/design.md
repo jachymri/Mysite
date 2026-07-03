@@ -1,0 +1,16 @@
+- Swiss style
+- Helvetica typography
+- Clean, minimalist layout
+- Grid-based structure
+- Bold titles, light body text
+- Strong hierarchy
+- Ample white space
+- Black text on white background
+- No accent colors
+- No shadows, glow, gradients, or animation
+- No rounded image corners
+- Simple rounded black buttons
+- Hover only on buttons and links
+- Consistent spacing and alignment
+- Content first, functional design
+- Responsive for all screens

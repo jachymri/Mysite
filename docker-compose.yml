@@ -1,0 +1,14 @@
+services:
+  my-site:
+    image: my-site
+    container_name: my-site
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3067:3067"
+    environment:
+      NODE_ENV: production
+      HOSTNAME: 0.0.0.0
+      PORT: 3067
+    restart: unless-stopped
