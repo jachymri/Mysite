@@ -12,7 +12,7 @@ export function ThemeToggle() {
   return (
     <button
       type="button"
-      className="button theme-toggle"
+      className="button button--primary theme-toggle"
       aria-pressed={isDark}
       onClick={() => setIsDark((current) => !current)}
     >

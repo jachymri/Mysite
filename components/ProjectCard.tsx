@@ -12,7 +12,7 @@ type ProjectCardProps = {
 export function ProjectCard({ category, name, href, src }: ProjectCardProps) {
   return (
     <article className="project-card">
-      <Link href={href} className="project-card__link" aria-label={`Open ${name}`}>
+      <Link href={href} className="project-card__media" aria-label={`Open ${name}`}>
         <Image
           className="project-card__img"
           src={src}

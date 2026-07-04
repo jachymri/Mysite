@@ -75,7 +75,6 @@ export default function Home() {
                 label={project.label}
                 src={project.src}
                 priority={index === 0}
-                fit="contain"
               />
             ))}
           </div>

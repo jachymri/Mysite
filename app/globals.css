@@ -1,6 +1,10 @@
 @import "tailwindcss";
 
 :root {
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-link: #0047ff;
+  --color-link-hover: #0035bd;
   --color-background: #ffffff;
   --color-foreground: #000000;
   --color-muted: #5f5f5f;
@@ -48,6 +52,8 @@
   --color-muted: #a0a0a0;
   --color-surface: #111111;
   --color-inverse: #000000;
+  --color-link: #5c8bff;
+  --color-link-hover: #8fb0ff;
 }
 
 @theme inline {
@@ -70,6 +76,7 @@ body {
   color: var(--color-foreground);
   font-family: var(--font-helvetica-standard), Helvetica, Arial, sans-serif;
   font-synthesis: none;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 a {
@@ -126,8 +133,6 @@ button {
   gap: var(--space-xl);
 }
 
-.site-logo,
-.site-nav a,
 .text-link {
   text-decoration-line: underline;
   text-decoration-thickness: var(--border-width-sm);
@@ -138,16 +143,38 @@ button {
 .site-nav a {
   font-size: var(--font-size-sm);
   text-transform: uppercase;
-  letter-spacing: var(--border-width-sm);
+  letter-spacing: 0.08em;
 }
 
-.site-logo:hover,
-.site-nav a:hover,
+.site-logo {
+  font-family: var(--font-helvetica-bold), Helvetica, Arial, sans-serif;
+  font-weight: 700;
+  color: var(--color-white);
+  mix-blend-mode: difference;
+}
+
+.site-nav a {
+  padding-block: var(--space-2xs);
+  font-family: var(--font-helvetica-bold), Helvetica, Arial, sans-serif;
+  font-weight: 700;
+  color: var(--color-link);
+}
+
+.site-logo,
+.site-nav a,
+.text-link,
+.social-link,
+.button {
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
 .text-link:hover,
-.social-link:hover,
-.image-placeholder:hover,
-.project-card:hover {
+.social-link:hover {
   color: var(--color-muted);
+}
+
+.site-nav a:hover {
+  color: var(--color-link-hover);
 }
 
 .hero {
@@ -204,14 +231,15 @@ p {
   z-index: 2;
   display: inline-flex;
   width: fit-content;
-  min-height: 2.5rem;
   align-items: center;
   justify-content: center;
+  text-align: center;
   border-radius: var(--radius-pill);
-  padding-inline: var(--space-lg);
-  font-family: var(--font-helvetica-standard), Helvetica, Arial, sans-serif;
+  padding: 0.75rem var(--space-lg) 0.7rem;
+  font-family: var(--font-helvetica-bold), Helvetica, Arial, sans-serif;
   font-size: var(--font-size-md);
-  font-weight: 400;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   line-height: 1;
   cursor: pointer;
 }
@@ -238,7 +266,7 @@ p {
 .hero__gallery,
 .projects-grid {
   display: grid;
-  gap: var(--space-4xs);
+  gap: var(--space-md);
 }
 
 .hero__gallery {
@@ -268,6 +296,16 @@ p {
 .image-placeholder__img--contain {
   object-fit: contain;
   padding: var(--space-lg);
+}
+
+.image-placeholder__img,
+.project-card__img {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.image-placeholder:hover .image-placeholder__img,
+.project-card:hover .project-card__img {
+  transform: scale(1.04);
 }
 
 .eyebrow {
@@ -333,9 +371,9 @@ p {
   z-index: 2;
   display: grid;
   justify-items: start;
-  gap: var(--space-sm);
-  max-width: 20rem;
-  padding: var(--space-lg);
+  gap: var(--space-xs);
+  max-width: 24rem;
+  padding: var(--space-xl);
   color: var(--color-white);
   pointer-events: none;
 }
@@ -345,9 +383,20 @@ p {
   color: var(--color-white);
 }
 
+.project-card__meta .eyebrow {
+  font-size: var(--font-size-xs);
+  letter-spacing: 0.12em;
+  opacity: 0.75;
+}
+
+.project-card__meta h3 {
+  font-size: var(--font-size-xl);
+  line-height: var(--line-height-tight);
+}
+
 .project-card__button {
   pointer-events: auto;
-  margin-block-start: var(--space-2xs);
+  margin-block-start: var(--space-md);
 }
 
 .contact-grid {
@@ -434,6 +483,7 @@ p {
   .hero__gallery,
   .projects-grid {
     grid-template-columns: 1fr;
+    gap: var(--space-sm);
   }
 
   .section {
